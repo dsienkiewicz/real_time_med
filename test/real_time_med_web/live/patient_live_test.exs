@@ -36,6 +36,7 @@ defmodule RealTimeMedWeb.PatientLiveTest do
   test "receives live updates over PubSub", %{conn: conn} do
     patient_id = 123
     recorded_at = ~U[2026-06-10 13:00:00Z]
+
     previous_reading =
       create_vital_reading!(%{
         patient_id: patient_id,
@@ -68,9 +69,7 @@ defmodule RealTimeMedWeb.PatientLiveTest do
   end
 
   test "invalid patient id redirects to the home page", %{conn: conn} do
-    assert {:error,
-            {:redirect,
-             %{flash: %{"error" => "Invalid patient ID."}, to: "/"}}} =
+    assert {:error, {:redirect, %{flash: %{"error" => "Invalid patient ID."}, to: "/"}}} =
              live(conn, ~p"/patients/not-an-integer")
   end
 
