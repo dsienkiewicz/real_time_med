@@ -14,8 +14,7 @@ defmodule RealTimeMed.Application do
        repos: Application.fetch_env!(:real_time_med, :ecto_repos), skip: skip_migrations?()},
       {DNSCluster, query: Application.get_env(:real_time_med, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: RealTimeMed.PubSub},
-      # Start a worker by calling: RealTimeMed.Worker.start_link(arg)
-      # {RealTimeMed.Worker, arg},
+      RealTimeMed.PatientSimulatorServer,
       # Start to serve requests, typically the last entry
       RealTimeMedWeb.Endpoint
     ]

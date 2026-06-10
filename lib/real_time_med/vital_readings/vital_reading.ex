@@ -1,4 +1,4 @@
-defmodule RealTimeMed.VitalReading do
+defmodule RealTimeMed.VitalReadings.VitalReading do
   use Ecto.Schema
   import Ecto.Changeset
 
