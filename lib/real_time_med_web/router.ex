@@ -18,6 +18,7 @@ defmodule RealTimeMedWeb.Router do
     pipe_through :browser
 
     get "/", PageController, :home
+    live "/patients/:id", PatientLive
   end
 
   # Other scopes may use custom stacks.
